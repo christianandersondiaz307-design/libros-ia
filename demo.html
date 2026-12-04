@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Demo</title>
+    <script>
+      // Carga datos de ejemplo en localStorage y redirige a la app.
+      const questions = [
+        { id: 1, type: 'choice', question: '¿Cuál describe mejor tu situación laboral o de estudio actual?', options: ['Estudio a tiempo completo', 'Trabajo principalmente desde casa', 'Trabajo principalmente fuera de casa', 'Combino trabajo y estudios'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 2, type: 'choice', question: '¿En qué tipo de tarea te cuesta más mantener la concentración?', options: ['Tareas que requieren pensar y crear', 'Tareas administrativas o repetitivas', 'Lecturas largas', 'Cualquier tarea que empiezo'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 3, type: 'choice', question: '¿Con qué frecuencia el uso del móvil interfiere con tus tareas importantes?', options: ['Casi nunca', 'Algunas veces al día', 'Constantemente', 'Todo el rato'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 4, type: 'scale', question: '¿Qué tan satisfecho estás con tu nivel de concentración actual?', options: [], labels: { 1: 'Muy insatisfecho', 5: 'Muy satisfecho' }, placeholder: 'Escribe tu respuesta...' },
+        { id: 5, type: 'choice', question: '¿Cuánto tiempo seguido puedes concentrarte de verdad?', options: ['Menos de 10 minutos', 'Entre 10 y 30 minutos', 'Entre 30 y 60 minutos', 'Más de una hora'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 6, type: 'scale', question: '¿Cuánto control sientes sobre tu atención?', options: [], labels: { 1: 'Ninguno', 5: 'Control total' }, placeholder: 'Escribe tu respuesta...' },
+        { id: 7, type: 'choice', question: '¿Qué haces cuando una tarea se pone difícil?', options: ['Me afuerdo y sigo', 'Me distraigo con el móvil', 'La dejo para después', 'Pido ayuda'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 8, type: 'choice', question: '¿Cómo organizas tus horas de mayor energía?', options: ['No las organizo', 'Las dejo para lo urgente', 'Las reservo para lo importante', 'Ni lo sé'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 9, type: 'choice', question: '¿Cuántas horas al día usas el móvil por ocio?', options: ['Menos de 1 hora', '1 o 2 horas', 'Entre 2 y 4 horas', 'Más de 4 horas'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 10, type: 'choice', question: '¿Qué objetivo te gustaría conseguir en 3 meses?', options: ['Terminar proyectos importantes', 'Estudiar sin desconcentrarme', 'Ganar dinero con un proyecto', 'Sentir menos ansiedad'], labels: null, placeholder: 'Escribe tu respuesta...' },
+        { id: 11, type: 'text', question: '¿Qué es lo primero que harías si tuvieras dos horas de concentración perfecta?', options: [], labels: null, placeholder: 'Escribe libremente...' },
+        { id: 12, type: 'choice', question: '¿Qué has intentado ya para mejorar?', options: ['Apps de productividad', 'Técnicas Pomodoro', 'Nada concreto', 'Terapia o coaching'], labels: null, placeholder: 'Escribe tu respuesta...' },
+      ]
+
+      const answers = {
+        1: 'Trabajo principalmente desde casa',
+        2: 'Tareas que requieren pensar y crear',
+        3: 'Casi todo el rato',
+        4: 2,
+        5: 'Entre 10 y 30 minutos',
+        6: 2,
+        7: 'Me distraigo con el móvil',
+        8: 'No las organizo',
+        9: 'Entre 2 y 4 horas',
+        10: 'Terminar proyectos importantes',
+        11: 'Terminar el informe que llevo tres semanas arrastrando y por fin lanzar mi proyecto personal.',
+        12: 'Apps de productividad',
+      }
+
+      const results = {
+        diagnosis: {
+          resumen: 'Empiezas varias tareas exigentes, te atascaste cuando alguna parece difícil y escapas hacia vídeos cortos: el móvil aparece cada dos minutos y fragmenta el trabajo antes de que lo termines. Aunque sueles recuperar la concentración con relativa facilidad, sientes poco control y quieres prolongar tus periodos de atención.',
+          nivel: 'moderado',
+          puntos_clave: [
+            'Las tareas de pensar o crear te disparan la distracción cuando se vuelven pesadas.',
+            'Los vídeos cortos y el uso no planificado del móvil interrumpen tareas que requieren bloques de 15–30 minutos.',
+          ],
+        },
+        books: [
+          { rank: 1, title: 'Trabajo profundo: Las reglas para el éxito enfocado en un mundo distraído', original: 'Deep Work', author: 'Cal Newport', year: 2016, por_que: 'Es el comienzo más directo para tu objetivo de sostener la atención en trabajo creativo: propone organizar tu día en bloques largos sin interrupciones, justo lo que pediste.', mejor_para: ['concentración', 'trabajo creativo', 'bloques de enfoque'], tipo: 'práctico' },
+          { rank: 2, title: 'Indistractable: Cómo controlar tu atención y elegir tu vida', original: 'Indistractable', author: 'Nir Eyal', year: 2019, por_que: 'Te ayudará a analizar qué ocurre justo antes de abrir vídeos: en tu caso, una tarea parece difícil o pesada y buscas una salida inmediata.', mejor_para: ['móvil', 'desencadenantes', 'autocontrol'], tipo: 'práctico' },
+          { rank: 3, title: 'Hábitos atómicos: Cambios pequeños, resultados extraordinarios', original: 'Atomic Habits', author: 'James Clear', year: 2018, por_que: 'Como empiezas muchas cosas y luego no las terminas, te puede servir para convertir el inicio y la continuidad en algo automático.', mejor_para: ['hábitos', 'constancia', 'entorno'], tipo: 'práctico' },
+          { rank: 4, title: 'El poder de los hábitos', original: 'The Power of Habit', author: 'Charles Duhigg', year: 2012, por_que: 'Ofrece un marco para observar la secuencia que describes: una tarea pesada precede al uso espontáneo del móvil.', mejor_para: ['hábitos', 'ciclos de conducta'], tipo: 'teórico' },
+          { rank: 5, title: 'Minimalismo digital: En defensa de la atención en un mundo ruidoso', original: 'Digital Minimalism', author: 'Cal Newport', year: 2019, por_que: 'Tu uso recreativo estimado es de dos a cuatro horas al día y los vídeos son tu principal agujero de tiempo.', mejor_para: ['uso del móvil', 'límites digitales'], tipo: 'práctico' },
+          { rank: 6, title: 'La fábrica de cretinos digitales', original: 'La fabrique des crétins numériques', author: 'Michel Desmurget', year: 2019, por_que: 'Aporta explicaciones sobre los efectos del consumo de pantallas y contenidos digitales, algo que pediste en tu pregunta abierta.', mejor_para: ['atención', 'pantallas'], tipo: 'teórico' },
+        ],
+      }
+
+      const mode = new URLSearchParams(location.search).get('demo') || 'results'
+      const payload = { topic: 'me cuesta concentrarme y pierdo el tiempo en el móvil', count: 12, questions, answers, results: mode === 'quiz' ? null : results }
+      localStorage.setItem('libros-ia-v1', JSON.stringify(payload))
+      location.replace('/')
+    </script>
+  </head>
+  <body>Cargando demo…</body>
+</html>
